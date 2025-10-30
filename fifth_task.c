@@ -10,9 +10,32 @@ Write a main function that separates the even and odd elements of an array and p
 
 
 #include <stdio.h>
+void seperate(int*a1, int size, int *even, int *odd){
+  for (int i = 0; i < size; i++){
+    if (*(a1+i) % 2 == 0){
+      *even = *(a1+i);
+      even ++;
+    }
+    else{
+      *odd = *(a1+i);
+      odd ++;
+    }
+  }
+}
 
 int main(){
-
-
+int size = 10;
+int even[10];
+int odd[10];
+int arr[10] = {1,2,3,4,5,6,7,8,9,10};
+seperate(arr, size, even, odd);
+printf("The even numbers:\n");
+for (int i = 0; i < 10; i++){
+  printf("%d", even[i]);
+}
+printf("\nThe odd numbers:\n");
+for (int i = 0; i < 10; i++){
+  printf("%d", odd[i]);
+}
   return 0;
 }

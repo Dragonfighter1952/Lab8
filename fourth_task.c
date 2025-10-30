@@ -12,8 +12,23 @@
 
 #include <stdio.h>
 
-int main(){
+int* check(int* arr, int size, int n){
+  while ((&(arr[size-1]) - arr) > 0){
+    if (*arr == n){
+       return arr;
+    }
+    printf("%d",*arr);
+    arr++;
+  }
+  return NULL;
+}
 
+int main(){
+  int size = 10;
+  int arr[10] = {1,2,3,4,5,6,7,8,9,10};
+  int n = 8;
+  void* m = check(arr, size, n);
+  printf("%p", m);
 
   return 0;
 }
